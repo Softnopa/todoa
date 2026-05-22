@@ -1,0 +1,177 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #2563eb; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 80px; 
+    margin: 0;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease;
+}
+
+.made-by {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #ffffff;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+    pointer-events: none; 
+    perspective: 1000px; 
+    animation: spinHorizontal 4s linear infinite;
+}
+
+@keyframes spinHorizontal {
+    0% {
+        transform: rotateY(0deg) scale(1);
+    }
+    50% {
+        transform: rotateY(180deg) scale(1.1); 
+    }
+    100% {
+        transform: rotateY(360deg) scale(1);
+    }
+}
+
+.top-bar {
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 15px;
+}
+
+.theme-toggle {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.theme-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+.todo-container {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    width: 90%;
+    max-width: 500px;
+    box-sizing: border-box;
+    transition: background-color 0.3s ease;
+}
+
+.input-group {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.todo-input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 2px solid #2563eb;
+    border-radius: 6px;
+    font-size: 1rem;
+    outline: none;
+}
+
+.add-btn {
+    padding: 12px 24px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.add-btn:hover {
+    background-color: #1d4ed8;
+}
+
+.todo-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.todo-list li {
+    background-color: #d1e2e6; 
+    color: #1f2937;
+    padding: 0 0 0 16px; 
+    margin-bottom: 12px;
+    border-radius: 6px;
+    border: 1px solid #b4cdff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    overflow: hidden; 
+    transition: background-color 0.3s ease;
+}
+
+.task-text {
+    flex: 1;
+    padding: 14px 0;
+}
+
+.delete-btn {
+    background-color: #1e3a8a; 
+    color: white;
+    border: none;
+    padding: 16px 20px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.5s;
+}
+
+.delete-btn:hover {
+    background-color: #111827;
+}
+
+body.dark-mode {
+    background-color: #0f172a;
+}
+
+body.dark-mode .made-by {
+    color: #38bdf8; 
+    text-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
+}
+
+body.dark-mode .todo-container {
+    background-color: #1e293b;
+}
+
+body.dark-mode .todo-input {
+    background-color: #334155;
+    border-color: #475569;
+    color: #f8fafc;
+}
+
+body.dark-mode .todo-list li {
+    background-color: #334155;
+    border-color: #475569;
+    color: #f1f5f9;
+}
+
+body.dark-mode .delete-btn {
+    background-color: #ff0000;
+}
+
+body.dark-mode .theme-toggle {
+    background-color: #334155;
+    color: #f1f5f9;
+    border-color: #475569;
+}
